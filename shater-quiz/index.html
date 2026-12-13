@@ -95,6 +95,7 @@ button {font:inherit;cursor:pointer} button:focus-visible,a:focus-visible{outlin
 @media (max-width:370px){.app{padding:10px 12px 20px}.cover{padding:25px 18px;min-height:575px}.quiz{padding:14px}.question-tag h2{font-size:19px}.answer{padding:10px}.answer .answer-text{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://st.max.ru/js/max-web-app.js"></script>
 </head>
 <body>
 <main class="app">
@@ -278,14 +279,28 @@ function finish(){
 }
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>{t.style.display='none'},2700);}
 async function share(){
- const url=/^https?:$/.test(location.protocol)?' '+location.href.split('?')[0]:'';
- const shareText='Мой результат в тесте ШАТРА «Богатые с рождения или self-made?» — '+correct+' из '+TOTAL+'. Сможешь лучше?'+url;
- try{
-  if(navigator.share){await navigator.share({text:shareText});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareText);toast('Результат скопирован');return;}
- }catch(e){if(e.name==='AbortError')return;}
- const temp=document.createElement('textarea');temp.value=shareText;temp.style.position='fixed';temp.style.top='-9999px';document.body.appendChild(temp);temp.select();
- try{document.execCommand('copy');toast('Результат скопирован');}catch(e){toast('Поделиться пока не удалось');}
+ const inMax = Boolean(window.WebApp?.initData);
+ const quizUrl = inMax
+   ? 'https://max.ru/se1000004513_bot?startapp'
+   : location.href.split('?')[0];
+ const shareText = 'Мой результат в тесте ШАТРА «Богатые с рождения или self-made?» — '+correct+' из '+TOTAL+'. Сможешь лучше?';
+ try {
+   if(inMax && typeof window.WebApp.shareMaxContent==='function'){
+     await window.WebApp.shareMaxContent({text:shareText,link:quizUrl});
+     return;
+   }
+   if(navigator.share){await navigator.share({text:shareText+' '+quizUrl});return;}
+   if(navigator.clipboard && navigator.clipboard.writeText){
+     await navigator.clipboard.writeText(shareText+' '+quizUrl);
+     toast('Результат скопирован');return;
+   }
+ } catch(e) {if(e?.name==='AbortError')return;}
+ const temp=document.createElement('textarea');
+ temp.value=shareText+' '+quizUrl;
+ temp.style.position='fixed';temp.style.top='-9999px';
+ document.body.appendChild(temp);temp.select();
+ try{document.execCommand('copy');toast('Результат скопирован');}
+ catch(e){toast('Поделиться пока не удалось');}
  temp.remove();
 }
 $('start').addEventListener('click',start);
