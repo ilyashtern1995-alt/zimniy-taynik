@@ -1,66 +1,302 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="theme-color" content="#111111"/><meta name="robots" content="noindex,nofollow"/><title>Богатые с рождения или self-made? | ШАТЁР</title><style>
-:root{color-scheme:dark;--ink:#111;--lime:#dfff3f;--blue:#4b55ff;--paper:#f5f2e9;--muted:#a9aaa9;--bad:#ff8493}
-*{box-sizing:border-box}html{background:var(--ink)}body{margin:0;min-height:100vh;background:radial-gradient(circle at 100% 0%,#252a40,transparent 55%),var(--ink);color:var(--paper);font:500 16px/1.48 system-ui,-apple-system,Arial,sans-serif}
-main{width:min(100%,520px);margin:0 auto;padding:18px 17px 40px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-weight:950;letter-spacing:.13em}header strong{display:flex;align-items:center;gap:8px}header svg{width:24px;height:24px;stroke:var(--lime);stroke-width:3;fill:none}header small{font-size:11px;color:var(--muted)}
-.card{background:#1d1d1f;border:1px solid #484849;border-radius:22px;padding:22px;box-shadow:0 12px 40px #0005}section[hidden]{display:none!important}.eyebrow{font-weight:900;color:var(--lime);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(43px,11vw,65px);font-weight:1000;line-height:.96;letter-spacing:-.07em;margin:19px 0 23px}h1 em{font-style:normal;color:var(--lime)}p{margin:0 0 18px}.intro{min-height:570px;display:flex;flex-direction:column;justify-content:space-between}.bubbles{display:flex;gap:5px;margin:35px 0}.bubbles span{width:91px;height:91px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:950;background:var(--lime);color:var(--ink);border:4px solid #1d1d1f;margin-right:-26px}.bubbles span:nth-child(2){background:var(--blue);color:#fff}.bubbles span:nth-child(3){background:var(--paper)}button{cursor:pointer;font:inherit;border-radius:13px;font-weight:900}.primary{background:var(--lime);color:#111;border:0;width:100%;padding:16px;min-height:54px}.primary:active{transform:scale(.99)}.outline{border:1px solid #797979;color:var(--paper);background:none;width:100%;padding:13px;margin-top:12px}a{color:var(--lime)}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.top{display:flex;justify-content:space-between;font-size:13px;font-weight:850;margin-bottom:10px}.top .num{color:var(--lime)}.progress{display:flex;gap:3px;margin-bottom:16px}.progress span{height:5px;flex:1;background:#49494c;border-radius:6px}.progress span.on{background:var(--lime)}
-.portrait{aspect-ratio:1/1;border-radius:17px;background:#333;position:relative;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}.portrait .problem{position:absolute;inset:0;background:#292929;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;flex-direction:column;gap:15px}.portrait.problem .problem{display:flex}.portrait.problem img{display:none}
-h2{font-size:24px;letter-spacing:-.04em;line-height:1.13;margin:17px 0 13px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{padding:16px 9px;min-height:71px;background:#29292a;color:var(--paper);border:1px solid #777;text-align:center}.choice:hover:not(:disabled){border-color:var(--lime)}.choice:disabled{opacity:.55}.choice.good{border:2px solid var(--lime);color:var(--lime);opacity:1}.choice.bad{border:2px solid var(--bad);color:var(--bad);opacity:1}
-#feedback{margin-top:19px;padding-top:17px;border-top:1px solid #484849}#feedback[hidden]{display:none}#verdict{font-weight:950;color:var(--lime)}#verdict.bad{color:var(--bad)}#bio{font-size:15px;color:#ddd}
-.resultNumber{font-size:clamp(80px,26vw,128px);font-weight:1000;letter-spacing:-.12em;color:var(--lime);line-height:1;margin:24px 0}.resultNumber small{font-size:.3em;color:#eee}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}.stat{padding:16px;background:#28282a;border-radius:14px}.stat b{display:block;font-size:32px}.stat small{color:#aaa}.result{min-height:530px;display:flex;flex-direction:column;justify-content:center}.note{font-size:12px;color:#aaa;margin:18px 0;text-align:center}.error{color:#ffa3a9;font-size:13px}#busy{font-size:13px;color:#aaa;margin:12px}
-</style><script src="https://st.max.ru/js/max-web-app.js"></script></head>
-<body><main><header><strong><svg viewBox="0 0 36 32"><path d="M3 28 18 5 33 28M18 5V28"/></svg>ШАТЁР</strong><small>ТЕСТ · ЗВЁЗДЫ</small></header>
-<section class="card intro" id="intro"><div><div class="eyebrow">15 лиц · 2 варианта</div><h1>БОГАТЫЕ<br/><em>С РОЖДЕНИЯ</em><br/>ИЛИ SELF-MADE?</h1><p>Можешь ли ты узнать по лицу, у кого был богатый старт, а кто добился успеха без большого семейного состояния?</p><div class="bubbles" aria-hidden="true"><span>$</span><span>?</span><span>15</span></div></div><div><button class="primary" id="start" type="button">НАЧАТЬ ТЕСТ →</button><div class="note">Знание биографий, не определение достатка по внешности.</div></div></section>
-<section class="card" id="quiz" hidden><div class="top"><span id="qnum">ВОПРОС 1 / 15</span><span class="num" id="score">ВЕРНО: 0</span></div><div class="progress" id="progress"></div><div class="portrait" id="portrait"><img id="face" alt="Портрет знаменитости. Имя появится после ответа."/><div class="problem"><b id="loading">Загружаем портрет…</b><button type="button" class="outline" id="retry">Повторить загрузку</button><button type="button" class="outline" id="skip">Пропустить без балла</button></div></div>
-<h2>КАКИМ БЫЛ СТАРТ?</h2><div class="answers"><button type="button" class="choice" data-group="self" disabled>SELF-MADE</button><button type="button" class="choice" data-group="rich" disabled>ИЗ БОГАТОЙ СЕМЬИ</button></div>
-<div id="feedback" aria-live="polite" hidden><div id="verdict"></div><h2 id="name"></h2><div class="eyebrow" id="group"></div><p id="bio"></p><button class="primary" id="next" type="button">СЛЕДУЮЩИЙ ВОПРОС →</button></div></section>
-<section class="card result" id="result" hidden><div class="eyebrow">ТВОЙ РЕЗУЛЬТАТ</div><div class="resultNumber"><span id="resultScore">0</span><small> / 15</small></div><h2 id="resultTitle"></h2><p id="resultText"></p><div class="stats"><div class="stat"><b id="correct"></b><small>Правильных</small></div><div class="stat"><b id="wrong"></b><small>Неправильных / пропусков</small></div></div><button class="primary" id="share" type="button">ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ</button><button class="outline" id="restart" type="button">ПРОЙТИ ЕЩЁ РАЗ ↻</button></section>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#111111"/>
+<meta name="description" content="15 звёзд, два варианта ответа. Узнай, кто рос в богатстве, а кто добился успеха без богатого семейного старта."/>
+<title>Кто вырос в богатстве? — ШАТЁР</title>
+<style>
+:root {color-scheme:dark;--black:#111111;--night:#19191b;--lime:#dfff3f;--blue:#4b55ff;--paper:#f5f2e9;--muted:#a9aaa9;--red:#ff7587;--ring:rgba(255,255,255,.16)}
+*, *::before, *::after {box-sizing:border-box}
+html {min-height:100%;background:var(--black)}
+body {margin:0;color:var(--paper);font:500 16px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 12% 2%,rgba(75,85,255,.14),transparent 40%),var(--black);min-height:100vh;min-height:100dvh}
+button {font:inherit;cursor:pointer} button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:4px} a{color:inherit}
+.app {width:min(100%,520px);margin:0 auto;padding:18px 20px max(26px,env(safe-area-inset-bottom))}
+.site-head {display:flex;align-items:center;justify-content:space-between;min-height:45px;padding-bottom:10px}
+.logo {display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.11em;font-weight:950}
+.logo svg {width:27px;height:26px;stroke:var(--lime);stroke-width:3;fill:none;stroke-linecap:square}
+.head-right{font-size:10px;letter-spacing:.14em;color:#a6a7a5;font-weight:900}
+.panel {border:1px solid var(--ring);border-radius:26px;background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.015));overflow:hidden;box-shadow:0 12px 60px rgba(0,0,0,.17)}
+.screen[hidden] {display:none!important}
+.cover {min-height:610px;padding:31px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.cover::after {content:"";position:absolute;inset:auto -12% 25% 35%;height:220px;transform:rotate(-25deg);background:repeating-linear-gradient(90deg,rgba(223,255,63,.055) 0 2px,transparent 2px 17px);pointer-events:none}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.cover-title{font-size:clamp(44px,11vw,71px);letter-spacing:-.062em;line-height:.96;font-weight:1000;margin:20px 0 18px;position:relative;z-index:1}.cover-title .latin{display:inline-block;letter-spacing:-.028em}
+.cover-title span{color:var(--lime)}
+.cover-intro{font-size:18px;font-weight:650;max-width:330px;color:var(--paper);line-height:1.35;position:relative;z-index:1}
+.orbit{height:94px;display:flex;align-items:center;position:relative;margin:10px 0 6px}
+.orbit-circle{display:block;position:absolute;width:91px;height:91px;border-radius:50%;border:3px solid var(--black);background:#232326;background-size:cover;background-position:center;box-shadow:0 10px 22px rgba(0,0,0,.24);transform:rotate(-13deg);left:20px;overflow:hidden}
+.orbit-circle::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.28),rgba(0,0,0,.02) 60%,rgba(255,255,255,.05))}
+.orbit-circle:nth-child(2){left:97px;transform:rotate(15deg)}
+.orbit-circle:nth-child(3){left:174px;transform:rotate(-7deg)}
+.circle-1{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg/330px-Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg")}
+.circle-2{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/330px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png")}
+.circle-3{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Enrique_Iglesias_2011%2C_2.jpg/330px-Enrique_Iglesias_2011%2C_2.jpg")}
+.orbit-badge{position:absolute;right:6px;bottom:6px;z-index:1;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:999px;background:rgba(17,17,17,.82);border:1px solid rgba(255,255,255,.18);color:var(--paper);font-size:15px;font-weight:1000;line-height:1;backdrop-filter:blur(4px)}
+.cover-bottom{position:relative;z-index:1}
+.primary {background:var(--lime);border:0;border-radius:14px;color:var(--black);min-height:58px;width:100%;font-weight:950;font-size:16px;letter-spacing:-.015em;transition:transform .12s,filter .12s}
+.primary:active{transform:scale(.986)} .primary:hover{filter:brightness(.96)}
+.quiz {padding:17px 18px 22px}
+.quiz-meta {display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:950;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.quiz-meta .index{color:var(--lime);font-size:15px}
+.progress-track {display:flex;gap:4px;margin:12px 0 16px}
+.progress-track i{height:5px;flex:1;background:#3b3b3c;border-radius:4px;transition:background .22s}
+.progress-track i.filled{background:var(--lime)}
+.photo-frame {height:auto;aspect-ratio:1/1;width:100%;border-radius:17px;overflow:hidden;background:radial-gradient(circle at 44% 34%,#454545,#262626 65%);position:relative;border:1px solid rgba(255,255,255,.08)}
+.photo-frame img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 19%;transition:opacity .2s;}
+.photo-frame.loading img {opacity:0}
+.photo-frame.failed img {opacity:0}
+.photo-loading-label{display:none;position:absolute;inset:auto 0 42%;text-align:center;z-index:1;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--paper)}
+.photo-frame.loading .photo-loading-label{display:block}
+.answer:disabled:not(.correct):not(.wrong){opacity:.52;cursor:not-allowed}
+.photo-warning p{font-size:14px;max-width:290px}
+.photo-warning .secondary{max-width:280px;margin-top:8px}
+.photo-warning a{font-size:12px;margin:12px 0 0;color:var(--lime)}
+.photo-warning .skip{border:0;color:#e0e0df;background:none;min-height:42px;width:100%;margin-top:5px;text-decoration:underline;font-size:12px}
 
-</main><script>
-const RAW=[["selena","Селена Гомес","self","Selena Gomez at the 2024 Toronto International Film Festival 10 (cropped).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg/330px-Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg","Её мать родила Селену в 16 лет и временами работала на нескольких работах. Семья испытывала финансовые трудности, а сама Селена начала карьеру ещё ребёнком.","https://www.elle.com/culture/celebrities/a30183/selena-gomez-elle-cover-story-october-2015/"],["eminem","Эминем","self","Eminem 2021 Color Corrected.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Eminem_2021_Color_Corrected.jpg/330px-Eminem_2021_Color_Corrected.jpg","В детстве он часто переезжал с матерью и жил в небогатых районах Детройта. В музыку пробивался через местную рэп-сцену, без богатой семьи за спиной.","https://www.spinmagazine.com/2019/02/EMINEM-INTERVIEW-1999-SLIM-SHADY-LP/"],["cruise","Том Круз","self","Tom Cruise at 53rd Saturn Awards 2026-01.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg","Отец Тома был инженером, мать — учительницей; семья часто переезжала. После расставания родителей финансовое положение было непростым, а актёрскую карьеру Том начал самостоятельно.","https://www.rogerebert.com/balder-and-dash/book-excerpt-tom-cruise-anatomy-of-an-actor-by-amy-nicholson"],["jlo","Дженнифер Лопес","self","Jennifer Lopez at the 2025 Sundance Film Festival (cropped 3).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg/330px-Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg","Выросла в Бронксе в семье среднего достатка. В шоу-бизнес пробивалась через танцевальные прослушивания, а не с помощью большого семейного состояния.","https://people.com/all-about-jennifer-lopez-parents-8348302"],["carrey","Джим Керри","self","Jim Carrey 2020 (cropped2).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jim_Carrey_2020_%28cropped2%29.jpg/330px-Jim_Carrey_2020_%28cropped2%29.jpg","После финансовых проблем его семья некоторое время жила в фургоне. Подростком Джим подрабатывал уборщиком, одновременно продолжая учёбу.","https://www.newyorker.com/magazine/2001/12/17/the-best-pretender"],["adele","Адель","self","Adele 2016.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Adele_2016.jpg/330px-Adele_2016.jpg","Адель воспитывала мать-одиночка в Лондоне. В её семье не было большого состояния или влиятельных родственников в музыкальном бизнесе.","https://time.com/4155801/adele-story/"],["pratt","Крис Пратт","self","Chris Pratt Jurassic World Fallen Kingdom Japan Premiere Red Carpet (3x4 cropped).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg/330px-Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg","Его отец работал шахтёром. До актёрской карьеры уже взрослый Крис жил в фургоне на Гавайях и работал официантом.","https://www.menshealth.com/entertainment/a40289867/chris-pratt-interview-new-movies-series/"],["swift","Тейлор Свифт","rich","Taylor Swift at the 2023 MTV Video Music Awards (3).png","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/330px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png","Её отец работал финансовым консультантом Merrill Lynch, мать — в сфере финансов. Обеспеченная семья поддержала её карьеру и переехала ближе к Нэшвиллу.","https://www.newyorker.com/magazine/2011/10/10/taylor-swift-profile-you-belong-with-me"],["dakota","Дакота Джонсон","rich","Dakota Johnson at the 2025 Cannes Film Festival (cropped).jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Dakota_Johnson_at_the_2025_Cannes_Film_Festival_%28cropped%29.jpg/330px-Dakota_Johnson_at_the_2025_Cannes_Film_Festival_%28cropped%29.jpg","Она родилась в семье актёров Мелани Гриффит и Дона Джонсона. Сама Дакота называла своё детство привилегированным.","https://www.vanityfair.com/hollywood/2022/06/dakota-johnson-persuasion-cover"],["enrique","Энрике Иглесиас","rich","Enrique Iglesias 2011, 2.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Enrique_Iglesias_2011%2C_2.jpg/330px-Enrique_Iglesias_2011%2C_2.jpg","Энрике — сын международной звезды Хулио Иглесиаса и Исабель Прейслер. Первые музыкальные записи рассылал под вымышленной фамилией, хотя рос в обеспеченной семье.","https://transcripts.cnn.com/show/pitn/date/2002-05-18/segment/00"],["kendall","Кендалл Дженнер","rich","Kendall Jenner for Adanola 2 (cropped).jpg","https://upload.wikimedia.org/wikipedia/commons/5/54/Kendall_Jenner_for_Adanola_2_%28cropped%29.jpg","Выросла в состоятельной семье Кардашьян — Дженнер. Уже в 11 лет появилась в семейном реалити-шоу — задолго до большой модельной карьеры.","https://www.harpersbazaar.com/culture/features/a21975/kendall-jenner-interview/"],["lily","Лили Коллинз","rich","Lily Collins May 2019.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Lily_Collins_May_2019.jpg/330px-Lily_Collins_May_2019.jpg","Её отец — известный музыкант Фил Коллинз. Лили росла в окружении шоу-бизнеса и впервые появилась на экране ещё маленьким ребёнком.","https://www.theguardian.com/film/2012/apr/08/lily-collins-interview-mirror-mirror"],["kate","Кейт Хадсон","rich","Kate Hudson - Song Sung Blue.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Kate_Hudson_-_Song_Sung_Blue.jpg/330px-Kate_Hudson_-_Song_Sung_Blue.jpg","Её мать — актриса Голди Хоун, а воспитывал Кейт также Курт Рассел. Хадсон прямо говорила, что они с братом росли в привилегированных условиях.","https://www.eonline.com/ca/news/1428888/kate-hudson-on-parents-goldie-hawn-kurt-russell-rules"],["cara","Кара Делевинь","rich","Cara Delevingne by Gage Skidmore.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Cara_Delevingne_by_Gage_Skidmore.jpg/330px-Cara_Delevingne_by_Gage_Skidmore.jpg","Кара родилась в состоятельной лондонской семье. Её отец — девелопер, а родственники были связаны с британским высшим обществом.","https://www.vogue.com/article/cara-delevingne-actress-july-2015-cover"],["jaden","Джейден Смит","rich","2019 - Opening Night SM1 0368 (49015104751) (cropped).jpg","https://commons.wikimedia.org/wiki/Special:FilePath/2019_-_Opening_Night_SM1_0368_%2849015104751%29_%28cropped%29.jpg?width=550","Его родители — актёры Уилл Смит и Джада Пинкетт-Смит. Первую большую роль Джейден получил ещё ребёнком, снявшись вместе с отцом.","https://www.biography.com/musicians/jaden-smith"]]; const PEOPLE=RAW.map(a=>({id:a[0],name:a[1],group:a[2],file:a[3],photo:a[4],story:a[5],source:a[6]}));
-const el=id=>document.getElementById(id); const panes=["intro","quiz","result"];
-let order=[],index=0,correct=0,wrong=0,selected=false,pictureOk=false,pictureRequest=0,timer=null;
-function show(id){panes.forEach(x=>el(x).hidden=x!==id);window.scrollTo(0,0)}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function answersEnabled(yes){document.querySelectorAll(".choice").forEach(x=>x.disabled=!yes)}
-function imageUrls(p){return [...new Set([p.photo,"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(p.file)+"?width=720"])];}
-function loadPortrait(p){
-  const n=++pictureRequest;clearTimeout(timer);pictureOk=false;answersEnabled(false);
-  el("portrait").classList.remove("problem");const img=el("face");img.removeAttribute("src");
-  const urls=imageUrls(p);let i=0;
-  function failed(){if(n===pictureRequest){el("portrait").classList.add("problem");el("loading").textContent="Не удалось загрузить фото";}}
-  function next(){if(n!==pictureRequest)return;clearTimeout(timer);if(i>=urls.length)return failed();
-    img.onload=()=>{if(n!==pictureRequest)return;clearTimeout(timer);if(!img.naturalWidth)return next();pictureOk=true;answersEnabled(true);el("loading").textContent="";};
-    img.onerror=()=>{if(n===pictureRequest)next()};
-    img.src=urls[i++];timer=setTimeout(next,6500);
-  }
-  el("loading").textContent="Загружаем портрет…";next();
-}
-function renderQuestion(){selected=false;const p=order[index];show("quiz");el("qnum").textContent="ВОПРОС "+(index+1)+" / 15";el("score").textContent="ВЕРНО: "+correct;
- el("progress").innerHTML=Array.from({length:15},(_,i)=>'<span class="'+(i<=index?'on':'')+'"></span>').join("");
- el("feedback").hidden=true;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("good","bad"));
- loadPortrait(p);
-}
-function answer(group){if(selected||!pictureOk)return;selected=true;const p=order[index],isCorrect=group===p.group;if(isCorrect)correct++;else wrong++;
- document.querySelectorAll(".choice").forEach(x=>{x.disabled=true;if(x.dataset.group===p.group)x.classList.add("good");else if(x.dataset.group===group)x.classList.add("bad");});
- el("feedback").hidden=false;el("verdict").textContent=isCorrect?"ВЕРНО!":"НЕВЕРНО";el("verdict").className=isCorrect?"":"bad";
- el("name").textContent=p.name;el("group").textContent=p.group==="rich"?"ИЗ ОБЕСПЕЧЕННОЙ СЕМЬИ":"SELF-MADE";el("bio").textContent=p.story;
+.photo-frame.loading::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.09) 45%,transparent 65%);animation:sheen 1.2s infinite}
+@keyframes sheen{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+.photo-warning{display:none;position:absolute;inset:0;padding:24px;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:#2c2d2e;color:#f5f2e9}
+.photo-warning span{font-size:46px;color:var(--lime);font-weight:900}
+.photo-frame.failed .photo-warning{display:flex}
+.question-tag {display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:12px}
+.question-tag h2{font-size:21px;line-height:1.12;letter-spacing:-.045em;margin:0;font-weight:980}
+.question-tag b{font-size:10px;color:var(--muted);text-transform:uppercase;white-space:nowrap;letter-spacing:.1em}
+.answers{display:grid;gap:10px;margin-top:15px;grid-template-columns:1fr 1fr}
+.answer{min-height:75px;border:1px solid #676866;color:var(--paper);background:rgba(255,255,255,.035);border-radius:15px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:12px 13px;text-align:left;transition:background .15s,border .15s}
+.answer .answer-icon{font-size:24px;line-height:1;font-weight:850}
+.answer .answer-text{font-weight:930;letter-spacing:-.02em;font-size:14px;line-height:1.12}
+.answer:hover:not(:disabled){border-color:var(--lime);background:rgba(223,255,63,.07)}
+.answer:disabled{opacity:.52;cursor:default}
+.answer.correct{border:2px solid var(--lime);color:var(--lime);background:rgba(223,255,63,.07);opacity:1}
+.answer.wrong{border:2px solid var(--red);color:#ffc7d0;background:rgba(255,117,135,.06);opacity:1}
+.reveal {margin-top:15px;border-top:1px solid var(--ring);padding:17px 0 0;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.reveal .verdict{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:950;color:var(--lime)}
+.reveal .verdict.wrong{color:var(--red)}
+.reveal h3{margin:6px 0 7px;font-size:24px;line-height:1.12;letter-spacing:-.035em;font-weight:990}
+.reveal p{margin:0 0 14px;font-size:14.5px;line-height:1.53;color:#ddded9}
+.source-links a{text-decoration:underline;text-underline-offset:3px}
+.reveal .primary{min-height:52px}
+.end {padding:32px 25px 26px;min-height:620px;display:flex;flex-direction:column;justify-content:center}
+.result-eyebrow{font-size:11px;color:var(--lime);font-weight:900;letter-spacing:.13em}
+.result-number{display:flex;align-items:flex-end;gap:6px;font-size:clamp(94px,27vw,140px);letter-spacing:-.08em;line-height:.94;font-weight:1000;color:var(--lime);margin:11px 0 0}
+.result-number small{font-size:.24em;color:var(--paper);letter-spacing:-.02em;line-height:1;padding-bottom:.16em}
+.end h2{font-size:39px;line-height:1.02;letter-spacing:-.07em;font-weight:1000;margin:24px 0 10px}
+.end p{font-size:16px;color:#dfdfdc;line-height:1.48;margin:0 0 22px}
+.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:7px 0 23px}
+.stat{padding:14px 15px;border:1px solid var(--ring);border-radius:15px;background:#242427}
+.stat-num{display:block;font-weight:1000;font-size:35px;line-height:1}
+.stat-label{display:block;color:#a5a6a5;font-size:11px;font-weight:750;margin-top:6px}
+.stat.good .stat-num{color:var(--lime)}.stat.bad .stat-num{color:var(--red)}
+.secondary{margin-top:10px;min-height:52px;width:100%;border:1px solid #6d6e71;border-radius:14px;color:var(--paper);background:transparent;font-size:14px;font-weight:850}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:#fff;color:#161616;padding:10px 18px;border-radius:24px;box-shadow:0 6px 30px #0008;font-size:13px;font-weight:750;display:none}
+@media (max-width:370px){.app{padding:10px 12px 20px}.cover{padding:25px 18px;min-height:575px}.quiz{padding:14px}.question-tag h2{font-size:19px}.answer{padding:10px}.answer .answer-text{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="site-head" aria-label="Шатёр">
+ <div class="logo"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 28 18 5 33 28M18 5V28"/></svg><span>ШАТЁР</span></div>
+ <span class="head-right">ТЕСТ · ЗВЁЗДЫ</span>
+</header>
+<section class="panel screen cover" id="intro">
+ <div>
+ <div class="eyebrow">Проверка звёздного чутья / 01</div>
+ <h1 class="cover-title">БОГАТЫЕ<br><span>С РОЖДЕНИЯ</span><br>ИЛИ<br><span class="latin">SELF-MADE?</span></h1>
+ <p class="cover-intro">15 известных лиц. Угадай, кто вырос с деньгами, а кто пробился без богатого семейного старта.</p>
+ </div>
+ <div class="cover-bottom">
+ <div class="orbit" aria-hidden="true"><div class="orbit-circle circle-1"><span class="orbit-badge">$</span></div><div class="orbit-circle circle-2"><span class="orbit-badge">?</span></div><div class="orbit-circle circle-3"><span class="orbit-badge">15</span></div></div>
+ <button type="button" class="primary" id="start">НАЧАТЬ ТЕСТ <span aria-hidden="true">↗</span></button>
  
- el("next").textContent=index===14?"ПОСМОТРЕТЬ РЕЗУЛЬТАТ →":"СЛЕДУЮЩИЙ ВОПРОС →";
-}
-function skip(){if(selected||pictureOk)return;wrong++;selected=true;el("feedback").hidden=false;el("verdict").textContent="ВОПРОС ПРОПУЩЕН";el("name").textContent=order[index].name;el("group").textContent="ФОТО НЕ ЗАГРУЗИЛОСЬ";el("bio").textContent="Вопрос засчитан как пропущенный. При повторном прохождении можно попробовать снова.";el("next").textContent=index===14?"ПОСМОТРЕТЬ РЕЗУЛЬТАТ →":"СЛЕДУЮЩИЙ ВОПРОС →";}
-function finish(){show("result");el("correct").textContent=correct;el("wrong").textContent=wrong;el("resultScore").textContent=correct;
- let title,descr;if(correct<=5){title="БОГАТСТВО ХОРОШО МАСКИРУЕТСЯ";descr="За звёздной внешностью бывает сложно разглядеть историю детства. Теперь ты знаешь больше, чем до игры."}
- else if(correct<=11){title="ЗВЁЗДНОЕ ЧУТЬЁ ЕСТЬ";descr="Некоторые биографии ты знаешь отлично, а другие оказались сюрпризом. До эксперта осталось немного."}
- else {title="ЭКСПЕРТ ПО ЗВЁЗДНЫМ БИОГРАФИЯМ";descr="Почти все истории ты разгадал. И дело не в лице, а в знании биографий."}
- el("resultTitle").textContent=title;el("resultText").textContent=descr;}
-function start(){clearTimeout(timer);pictureRequest++;order=shuffle([...PEOPLE]);index=0;correct=wrong=0;renderQuestion();}
-async function share(){let text="Мой результат в тесте ШАТРА: "+correct+" из 15. А ты различишь богатый старт и self-made? "+location.href.split("#")[0];try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);el("share").textContent="ССЫЛКА СКОПИРОВАНА";setTimeout(()=>el("share").textContent="ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ",2500);}catch(e){prompt("Скопируй результат:",text)}}
-document.querySelectorAll(".choice").forEach(x=>x.addEventListener("click",()=>answer(x.dataset.group)));
-el("start").onclick=start;el("restart").onclick=start;el("next").onclick=()=>{if(index===14)finish();else{index++;renderQuestion()}};
-el("share").onclick=share;el("retry").onclick=()=>loadPortrait(order[index]);el("skip").onclick=skip;
+ </div>
+</section>
+<section class="panel screen quiz" id="game" hidden>
+ <div class="quiz-meta"><span class="index" id="qindex">01 / 15</span><span id="scoretop">ВЕРНЫХ: 0</span></div>
+ <div class="progress-track" id="progress" aria-label="Прогресс" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"></div>
+ <div class="photo-frame loading" id="frame">
+   <img id="portrait" alt="Портрет знаменитости. Имя будет раскрыто после ответа." decoding="async" referrerpolicy="no-referrer"/>
+   <span class="photo-loading-label">ЗАГРУЖАЕМ ПОРТРЕТ...</span>
+   <div class="photo-warning" id="warn"><span>?</span><p>Не удалось загрузить портрет. Проверьте интернет или попробуйте ещё раз.</p><button id="retryPhoto" type="button" class="secondary">Повторить загрузку</button><a id="openPhoto" href="#" target="_blank" rel="noopener noreferrer">Открыть фото отдельно</a><button id="skipPhoto" type="button" class="skip">Пропустить вопрос (без балла)</button></div>
+ </div>
+ <div class="question-tag"><h2>КАКИМ БЫЛ СТАРТ?</h2><b>ВЫБЕРИ ОДИН ВАРИАНТ</b></div>
+ <div class="answers" id="choices">
+   <button class="answer" type="button" data-choice="self" id="self"><span class="answer-icon" aria-hidden="true">↗</span><span class="answer-text">SELF-MADE</span></button>
+   <button class="answer" type="button" data-choice="rich" id="rich"><span class="answer-icon" aria-hidden="true">✦</span><span class="answer-text">ИЗ БОГАТОЙ СЕМЬИ</span></button>
+ </div>
+ <div class="reveal" id="reveal" hidden aria-live="polite">
+   <div id="verdict" class="verdict">ВЕРНО</div>
+   <h3 id="celebrityName"></h3>
+   <p id="story"></p>
+   
+   <button id="next" type="button" class="primary">СЛЕДУЮЩЕЕ ЛИЦО →</button>
+ </div>
+</section>
+<section class="panel screen end" id="results" hidden aria-live="polite">
+ <div class="result-eyebrow">ШАТЁР / ТВОЙ РЕЗУЛЬТАТ</div>
+ <div class="result-number"><span id="finalCorrect">0</span><small>/15</small></div>
+ <h2 id="finalTitle">ТЫ ЗНАЕШЬ ВСЕ БИОГРАФИИ</h2>
+ <p id="finalText"></p>
+ <div class="result-stats">
+  <div class="stat good"><span id="goodCount" class="stat-num">0</span><span class="stat-label">ПРАВИЛЬНО</span></div>
+  <div class="stat bad"><span id="badCount" class="stat-num">0</span><span class="stat-label">НЕПРАВИЛЬНО</span></div>
+ </div>
+ <button type="button" class="primary" id="share">ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ ↗</button>
+ <button type="button" class="secondary" id="restart">ПРОЙТИ ЕЩЁ РАЗ</button>
+ 
+</section>
 
-show("intro");
-</script></body></html>
+<noscript><div class="editorial" style="color:#ff7587">В этом просмотрщике отключён JavaScript. Откройте файл в браузере Safari, Chrome или разместите на HTTPS-сайте.</div></noscript>
+</main>
+<div id="toast" role="status" aria-live="polite">Результат скопирован</div>
+<script>
+'use strict';
+const PEOPLE = [{"id":"selena","name":"Селена Гомес","slug":"Selena_Gomez","group":"self","story":"Её мама родила Селену в 16 лет и иногда работала сразу на трёх работах. В детстве семье не всегда хватало денег даже на продукты — о таком начале певица рассказывала сама.","source":"https://www.elle.com/culture/celebrities/a30183/selena-gomez-elle-cover-story-october-2015/","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg/330px-Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg","file":"Selena Gomez at the 2024 Toronto International Film Festival 10 (cropped).jpg","pos":"center 21%","photoSource":"https://commons.wikimedia.org/wiki/File:Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg"},{"id":"eminem","name":"Эминем","slug":"Eminem","group":"self","story":"В детстве он постоянно переезжал с матерью, а иногда им приходилось останавливаться у родственников. Рэп-карьеру Эминем начинал с выступлений и баттлов в Детройте, без богатой семьи за спиной.","source":"https://www.spinmagazine.com/2019/02/EMINEM-INTERVIEW-1999-SLIM-SHADY-LP/","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Eminem_2021_Color_Corrected.jpg/330px-Eminem_2021_Color_Corrected.jpg","file":"Eminem 2021 Color Corrected.jpg","pos":"center 20%","photoSource":"https://commons.wikimedia.org/wiki/File:Eminem_2021_Color_Corrected.jpg"},{"id":"cruise","name":"Том Круз","slug":"Tom_Cruise","group":"self","story":"Его отец был инженером, мать — учительницей, а в детстве семья часто переезжала. После расставания родителей мать воспитывала четверых детей, и финансовое положение семьи было непростым.","source":"https://www.rogerebert.com/balder-and-dash/book-excerpt-tom-cruise-anatomy-of-an-actor-by-amy-nicholson","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg","file":"Tom Cruise at 53rd Saturn Awards 2026-01.jpg","pos":"center 15%","photoSource":"https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg"},{"id":"jlo","name":"Дженнифер Лопес","slug":"Jennifer_Lopez","group":"self","story":"Дженнифер выросла в Бронксе в семье среднего достатка: её отец работал компьютерным техником, а мать — учительницей. В шоу-бизнес она пробивалась через танцевальные прослушивания, а не благодаря богатому семейному состоянию.","source":"https://people.com/all-about-jennifer-lopez-parents-8348302","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg/330px-Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg","file":"Jennifer Lopez at the 2025 Sundance Film Festival (cropped 3).jpg","pos":"center 15%","photoSource":"https://commons.wikimedia.org/wiki/File:Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_(cropped_3).jpg"},{"id":"carrey","name":"Джим Керри","slug":"Jim_Carrey","group":"self","story":"После финансовых проблем его семья некоторое время жила в фургоне и работала на фабрике. Подростком Джим убирал помещения в ночную смену, а днём продолжал учиться.","source":"https://www.newyorker.com/magazine/2001/12/17/the-best-pretender","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jim_Carrey_2020_%28cropped2%29.jpg/330px-Jim_Carrey_2020_%28cropped2%29.jpg","file":"Jim Carrey 2020 (cropped2).jpg","pos":"center 18%","photoSource":"https://commons.wikimedia.org/wiki/File:Jim_Carrey_2020_(cropped2).jpg"},{"id":"adele","name":"Адель","slug":"Adele","group":"self","story":"Адель воспитывала мать-одиночка в рабочем районе Тоттенем на севере Лондона. У певицы не было ни богатой семьи, ни известных родственников в музыкальной индустрии.","source":"https://time.com/4155801/adele-story/","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Adele_2016.jpg/330px-Adele_2016.jpg","file":"Adele 2016.jpg","pos":"center 16%","photoSource":"https://commons.wikimedia.org/wiki/File:Adele_2016.jpg"},{"id":"pratt","name":"Крис Пратт","slug":"Chris_Pratt","group":"self","story":"Его отец работал шахтёром, а сам Крис до актёрской карьеры жил в фургоне на Гавайях и работал официантом. Важно: история с фургоном относится к его взрослой жизни, а не к детству.","source":"https://www.menshealth.com/entertainment/a40289867/chris-pratt-interview-new-movies-series/","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg/330px-Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg","file":"Chris Pratt Jurassic World Fallen Kingdom Japan Premiere Red Carpet (3x4 cropped).jpg","pos":"center 19%","photoSource":"https://commons.wikimedia.org/wiki/File:Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_(3x4_cropped).jpg"},{"id":"swift","name":"Тейлор Свифт","slug":"Taylor_Swift","group":"rich","story":"Её отец работал финансовым консультантом Merrill Lynch, а мать — в сфере финансов. Семья была обеспеченной и переехала ближе к Нэшвиллу, поддерживая музыкальную карьеру Тейлор.","source":"https://www.newyorker.com/magazine/2011/10/10/taylor-swift-profile-you-belong-with-me","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/330px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png","file":"Taylor Swift at the 2023 MTV Video Music Awards (3).png","pos":"center 17%","photoSource":"https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png"},{"id":"dakota","name":"Дакота Джонсон","slug":"Dakota_Johnson","group":"rich","story":"Дакота родилась в семье кинозвёзд Мелани Гриффит и Дона Джонсона. В интервью она сама называла своё детство привилегированным: родители много путешествовали с ней по съёмочным площадкам.","source":"https://www.vanityfair.com/hollywood/2022/06/dakota-johnson-persuasion-cover","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Dakota_Johnson_at_the_2025_Cannes_Film_Festival_%28cropped%29.jpg/330px-Dakota_Johnson_at_the_2025_Cannes_Film_Festival_%28cropped%29.jpg","file":"Dakota Johnson at the 2025 Cannes Film Festival (cropped).jpg","pos":"center 20%","photoSource":"https://commons.wikimedia.org/wiki/File:Dakota_Johnson_at_the_2025_Cannes_Film_Festival_(cropped).jpg"},{"id":"enrique","name":"Энрике Иглесиас","slug":"Enrique_Iglesias","group":"rich","story":"Энрике — сын международной звезды Хулио Иглесиаса и светской знаменитости Исабель Прейслер. Детство он провёл в обеспеченной семье, но первые демозаписи отправлял под фамилией Мартинес, чтобы не пользоваться славой отца.","source":"https://transcripts.cnn.com/show/pitn/date/2002-05-18/segment/00","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Enrique_Iglesias_2011%2C_2.jpg/330px-Enrique_Iglesias_2011%2C_2.jpg","file":"Enrique Iglesias 2011, 2.jpg","pos":"center 15%","photoSource":"https://commons.wikimedia.org/wiki/File:Enrique_Iglesias_2011,_2.jpg"},{"id":"kendall","name":"Кендалл Дженнер","slug":"Kendall_Jenner","group":"rich","story":"Кендалл выросла в известной и состоятельной семье Кардашьян — Дженнер в Калифорнии. Когда семейное реалити-шоу стартовало в 2007 году, ей было всего 11 лет.","source":"https://www.harpersbazaar.com/culture/features/a21975/kendall-jenner-interview/","photo":"https://upload.wikimedia.org/wikipedia/commons/5/54/Kendall_Jenner_for_Adanola_2_%28cropped%29.jpg","file":"Kendall Jenner for Adanola 2 (cropped).jpg","pos":"center 15%","photoSource":"https://commons.wikimedia.org/wiki/File:Kendall_Jenner_for_Adanola_2_(cropped).jpg"},{"id":"lily","name":"Лили Коллинз","slug":"Lily_Collins","group":"rich","story":"Её отец — Фил Коллинз, всемирно известный певец и музыкант. Лили росла в окружении шоу-бизнеса и впервые появилась на экране ещё в двухлетнем возрасте.","source":"https://www.theguardian.com/film/2012/apr/08/lily-collins-interview-mirror-mirror","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Lily_Collins_May_2019.jpg/330px-Lily_Collins_May_2019.jpg","file":"Lily Collins May 2019.jpg","pos":"center 19%","photoSource":"https://commons.wikimedia.org/wiki/File:Lily_Collins_May_2019.jpg"},{"id":"kate","name":"Кейт Хадсон","slug":"Kate_Hudson","group":"rich","story":"Её мама — голливудская звезда Голди Хоун, а воспитывал Кейт также актёр Курт Рассел. Хадсон прямо говорила, что они с братом росли в привилегированных условиях, хотя родители старались учить их самостоятельности.","source":"https://www.eonline.com/ca/news/1428888/kate-hudson-on-parents-goldie-hawn-kurt-russell-rules","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Kate_Hudson_-_Song_Sung_Blue.jpg/330px-Kate_Hudson_-_Song_Sung_Blue.jpg","file":"Kate Hudson - Song Sung Blue.jpg","pos":"center 19%","photoSource":"https://commons.wikimedia.org/wiki/File:Kate_Hudson_-_Song_Sung_Blue.jpg"},{"id":"cara","name":"Кара Делевинь","slug":"Cara_Delevingne","group":"rich","story":"Кара родилась в богатой лондонской семье, связанной с высшим обществом. Её отец — девелопер, а среди родственников матери были влиятельные представители британского истеблишмента.","source":"https://www.vogue.com/article/cara-delevingne-actress-july-2015-cover","photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Cara_Delevingne_by_Gage_Skidmore.jpg/330px-Cara_Delevingne_by_Gage_Skidmore.jpg","file":"Cara Delevingne by Gage Skidmore.jpg","pos":"center 14%","photoSource":"https://commons.wikimedia.org/wiki/File:Cara_Delevingne_by_Gage_Skidmore.jpg"},{"id":"jaden","name":"Джейден Смит","slug":"Jaden_Smith","group":"rich","story":"Его родители — голливудские актёры Уилл Смит и Джада Пинкетт-Смит. Первую большую роль Джейден получил ещё ребёнком, снявшись вместе с отцом в фильме «В погоне за счастьем».","source":"https://www.biography.com/musicians/jaden-smith","photo":"https://commons.wikimedia.org/wiki/Special:FilePath/2019_-_Opening_Night_SM1_0368_%2849015104751%29_%28cropped%29.jpg?width=550","file":"2019 - Opening Night SM1 0368 (49015104751) (cropped).jpg","pos":"center 18%","photoSource":"https://commons.wikimedia.org/wiki/File:2019_-_Opening_Night_SM1_0368_(49015104751)_(cropped).jpg"}];
+const TOTAL = PEOPLE.length;
+const PHOTO_WAIT_MS = 7000;
+let quiz = [], index = 0, correct=0, wrong=0, picked = false, photoReady = false;
+let photoTimer = null, photoRequestId = 0, currentCandidates=[];
+const $ = id => document.getElementById(id);
+const show = id => { for(const el of document.querySelectorAll('.screen')) el.hidden=(el.id!==id); window.scrollTo(0,0); };
+const shuffled = arr => {const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+$('progress').innerHTML = Array.from({length:TOTAL},()=>'<i></i>').join('');
+
+function imageChoices(p){
+  const file=(p.photoSource||'').split('File:').pop();
+  const alt=file && file!==p.photoSource ? 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(decodeURIComponent(file))+'?width=600' : '';
+  return [...new Set([p.photo,alt].filter(Boolean))];
+}
+function setAnswerEnabled(yes){ for(const b of document.querySelectorAll('.answer')) b.disabled=!yes; }
+function loadPortrait(p){
+  clearTimeout(photoTimer); photoRequestId++;
+  const requestId=photoRequestId;
+  photoReady=false;
+  setAnswerEnabled(false);
+  $('frame').classList.remove('failed');$('frame').classList.add('loading');
+  const photo=$('portrait');
+  photo.alt='Портрет знаменитости. Имя будет раскрыто после ответа.';
+  photo.style.objectPosition=p.pos || 'center center';
+  photo.removeAttribute('src');
+  $('openPhoto').href=p.photoSource || p.photo;
+  currentCandidates=imageChoices(p);
+  let attempt=0;
+  function failed(){
+    if(photoRequestId!==requestId)return;
+    clearTimeout(photoTimer);
+    $('frame').classList.remove('loading');
+    $('frame').classList.add('failed');
+    photoReady=false;
+    setAnswerEnabled(false);
+  }
+  function next(){
+    if(photoRequestId!==requestId)return;
+    clearTimeout(photoTimer);
+    if(attempt>=currentCandidates.length){failed();return;}
+    const src=currentCandidates[attempt++];
+    photo.onload=()=>{
+      if(photoRequestId!==requestId)return;
+      if(!photo.naturalWidth){next();return;}
+      clearTimeout(photoTimer);
+      photoReady=true;
+      $('frame').classList.remove('loading','failed');
+      setAnswerEnabled(true);
+    };
+    photo.onerror=()=>{if(photoRequestId===requestId)next();};
+    photo.src=src;
+    photoTimer=setTimeout(next,PHOTO_WAIT_MS);
+  }
+  next();
+}
+function start(){
+  quiz=shuffled(PEOPLE);index=0;correct=0;wrong=0;picked=false;
+  show('game');question();
+}
+function question(){
+  if(index>=TOTAL){finish();return;}
+  picked=false;photoReady=false;
+  const p=quiz[index];
+  $('qindex').textContent=String(index+1).padStart(2,'0')+' / '+TOTAL;
+  $('scoretop').textContent='ВЕРНЫХ: '+correct;
+  const segs=$('progress').children;
+  for(let j=0;j<TOTAL;j++)segs[j].classList.toggle('filled',j<index);
+  $('progress').setAttribute('aria-valuenow',String(index));
+  $('reveal').hidden=true;
+  for(const b of document.querySelectorAll('.answer'))b.classList.remove('correct','wrong');
+  $('next').textContent=index===TOTAL-1?'ПОСМОТРЕТЬ РЕЗУЛЬТАТ →':'СЛЕДУЮЩЕЕ ЛИЦО →';
+  loadPortrait(p);
+  window.scrollTo(0,0);
+}
+function revealResult(p,right,skipped){
+  $('scoretop').textContent='ВЕРНЫХ: '+correct;
+  for(const b of document.querySelectorAll('.answer')){
+    b.disabled=true;
+    if(b.dataset.choice===p.group)b.classList.add('correct');
+    else if(!skipped && b.dataset.choice!==p.group)b.classList.add('wrong');
+  }
+  const verdict=$('verdict');
+  verdict.className='verdict'+(right?'':' wrong');
+  verdict.textContent=skipped?'– ПРОПУЩЕНО':(right?'✓ ВЕРНО!':'✕ НЕ УГАДАЛИ');
+  $('celebrityName').textContent=p.name+' · '+(p.group==='self'?'SELF-MADE':'ОБЕСПЕЧЕННАЯ СЕМЬЯ');
+  $('story').textContent=p.story;
+  $('portrait').alt=p.name;
+  $('reveal').hidden=false;
+  $('reveal').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function answer(group){
+  if(picked || !photoReady)return;
+  picked=true;
+  const p=quiz[index];
+  const right=group===p.group;
+  if(right)correct++;else wrong++;
+  revealResult(p,right,false);
+}
+function skip(){
+  if(picked || photoReady)return;
+  picked=true;wrong++;
+  revealResult(quiz[index],false,true);
+}
+function finish(){
+  clearTimeout(photoTimer);photoRequestId++;
+  show('results');
+  $('finalCorrect').textContent=correct;
+  $('goodCount').textContent=correct;
+  $('badCount').textContent=wrong;
+  const title=$('finalTitle'),txt=$('finalText');
+  if(correct<=5){
+    title.textContent='БОГАТСТВО ХОРОШО МАСКИРУЕТСЯ';
+    txt.textContent='Звёздные биографии пока тебя удивляют. После теста ты точно знаешь больше, чем до него.';
+  }else if(correct<=11){
+    title.textContent='ЗВЁЗДНОЕ ЧУТЬЁ ЕСТЬ';
+    txt.textContent='Некоторые истории ты раскусил сразу, а другие оказались неожиданными. До звания эксперта осталось немного.';
+  }else{
+    title.textContent='ЭКСПЕРТ ПО ЗВЁЗДНЫМ БИОГРАФИЯМ';
+    txt.textContent='Ты почти безошибочно знаешь, в каких условиях росли звёзды. Секрет, конечно, не во внешности, а в знании их историй.';
+  }
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>{t.style.display='none'},2700);}
+async function share(){
+ const url=/^https?:$/.test(location.protocol)?' '+location.href.split('?')[0]:'';
+ const shareText='Мой результат в тесте ШАТРА «Богатые с рождения или self-made?» — '+correct+' из '+TOTAL+'. Сможешь лучше?'+url;
+ try{
+  if(navigator.share){await navigator.share({text:shareText});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareText);toast('Результат скопирован');return;}
+ }catch(e){if(e.name==='AbortError')return;}
+ const temp=document.createElement('textarea');temp.value=shareText;temp.style.position='fixed';temp.style.top='-9999px';document.body.appendChild(temp);temp.select();
+ try{document.execCommand('copy');toast('Результат скопирован');}catch(e){toast('Поделиться пока не удалось');}
+ temp.remove();
+}
+$('start').addEventListener('click',start);
+$('restart').addEventListener('click',start);
+$('share').addEventListener('click',share);
+$('next').addEventListener('click',()=>{index++;if(index>=TOTAL)finish();else question();});
+$('retryPhoto').addEventListener('click',()=>loadPortrait(quiz[index]));
+$('skipPhoto').addEventListener('click',skip);
+for(const btn of document.querySelectorAll('.answer'))btn.addEventListener('click',()=>answer(btn.dataset.choice));
+console.assert(PEOPLE.length===15,'Required 15 questions');
+console.assert(new Set(PEOPLE.map(p=>p.id)).size===15,'Unique biographies');
+console.assert(PEOPLE.filter(p=>p.group==='rich').length===8,'Rich group size');
+</script>
+</body></html>
